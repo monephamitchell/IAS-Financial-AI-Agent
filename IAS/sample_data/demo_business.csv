@@ -1,0 +1,9 @@
+date,description,amount,category,account,notes,reference
+2026-11-01,Customer Payment,2500.00,,Business Checking,Example only,B001
+2026-11-02,Office Supplies,-95.50,,Business Checking,Example only,B002
+2026-11-03,Internet Service,-109.00,,Business Checking,Example only,B003
+2026-11-04,Software Subscription,-49.99,,Business Checking,Example only,B004
+2026-11-05,Consulting Revenue,875.00,,Business Checking,Example only,B005
+2026-11-06,Equipment Purchase,-375.00,,Business Checking,Example only,B006
+2026-11-07,Business Loan,-250.00,,Business Checking,Requires review,B007
+2026-11-08,Internal Transfer,-125.00,,Business Checking,Requires review,B008

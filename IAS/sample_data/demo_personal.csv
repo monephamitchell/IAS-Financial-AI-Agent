@@ -1,0 +1,9 @@
+date,description,amount,category,account,notes,reference
+2026-11-01,Salary,3200.00,,Checking,Example only,P001
+2026-11-02,Apartment Rent,-1250.00,,Checking,Example only,P002
+2026-11-03,Internet Service,-85.00,,Checking,Example only,P003
+2026-11-04,Netflix,-17.99,,Checking,Example only,P004
+2026-11-05,Groceries,-145.60,,Checking,Example only,P005
+2026-11-06,Car Loan,-275.00,,Checking,Requires review,P006
+2026-11-07,Pet Food,-42.00,,Checking,Uncategorized example,P007
+2026-11-08,Internal Transfer,-100.00,,Checking,Requires review,P008

@@ -1,0 +1,11 @@
+GITHUB UPLOAD GUIDE (existing repository)
+
+Repo: https://github.com/monephamitchell/IAS-Financial-AI-Agent
+
+Preferred method: Use GitHub Desktop to clone the existing repo to your computer (do NOT create a new repo). Extract this ZIP. Copy its contents into your cloned repo directory, preserving the hidden .git folder; never copy local secrets or user data. Check the Changes list, verify files look correct, then commit with message "Release IAS V6.5 agent capstone milestone" and Push origin.
+
+If the repository already contains a separate root IAS directory or legacy code, reconcile duplicate paths rather than nesting another IAS_Pilot folder. Review the diff before replacing existing work.
+
+DO NOT upload ZIP itself as the repository content; upload the EXTRACTED files.
+
+README references docs/screenshots/business-dashboard-fictional.png, which is a real app screenshot with fictional data (not a design mockup).
