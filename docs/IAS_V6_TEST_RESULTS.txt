@@ -1,0 +1,9 @@
+....................................                                     [100%]
+36 passed in 0.86s
+
+Fictional dataset figures (verified through core.read_upload/process_dataframe):
+Personal 115: accepted 115, invalid 0, duplicates 0, inflows $16,127.75, outflows $13,959.51, net $2,168.24.
+Business 39: accepted 39, invalid 0, duplicates 0, inflows $9,989.61, outflows $9,532.25, net $457.36.
+Business 64: accepted 64, invalid 0, duplicates 0, inflows $38,100.00, outflows $23,028.96, net $15,071.04.
+
+Scope: Python automated tests in this container. Not a browser-based Windows visual test, independent security audit, or tax/accounting certification.

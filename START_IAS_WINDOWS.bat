@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 echo =======================================
-echo   IAS Financial Automation Local Pilot
+echo   IAS V6.6 FINAL FRESH DEMO - AGENT REPORT FIX
  echo =======================================
 where py >nul 2>nul
 if %ERRORLEVEL% EQU 0 (
@@ -28,6 +28,8 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+echo STARTING IAS V6.6 FINAL FRESH DEMO - report agent fix enabled
+echo This package uses isolated, initially empty demo data.
 echo Opening IAS in your browser at http://localhost:8501
 ".venv\Scripts\python.exe" -m streamlit run IAS/app.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false
 pause

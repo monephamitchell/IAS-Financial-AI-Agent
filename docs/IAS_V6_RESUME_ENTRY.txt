@@ -1,0 +1,6 @@
+Immaculate Automation Solutions (IAS) | AI Financial Automation Agent | Python, Streamlit, OpenAI API, Pandas, SQLite, Plotly, ReportLab
+- Developed a local financial-automation prototype that validates CSV/Excel transactions, calculates cash movements, highlights ambiguous records, and generates branded Excel/PDF reports.
+- Integrated an optional conversational AI assistant with read-only financial tools and user-approved reminder/category actions; implemented local correction memory and separate Personal/Business workspaces.
+- Validated 115 fictional Personal and 64 fictional Business transactions with no invalid records in controlled tests; passed 36 automated regression tests in the V6 capstone candidate.
+
+Use on resume only after personally confirming the full V6 application runs as described and updating GitHub with matching code and README.

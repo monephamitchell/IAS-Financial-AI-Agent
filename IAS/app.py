@@ -27,6 +27,7 @@ from agent_workflow import execute_analysis
 from agent_orchestrator import try_local_agent
 from agent_custom_report import recognizes_custom_report, build_custom_report, format_custom_report_summary, export_custom_report_pdf
 from agent_period_comparison import recognizes_period_comparison, compare_periods, format_comparison
+from agent_combined_report import recognizes_combined_report, run_combined_report
 from tax_center import TAGS, OFFICIAL_LINKS, tax_rows, export_tax_csv, export_sales_csv, tax_pdf
 from profile_preferences import queue_profile_preferences, apply_queued_profile_preferences
 
@@ -258,12 +259,12 @@ html,body,[data-testid="stAppViewContainer"]{color:#243447}
 
 # Keep local pilot state outside the versioned ZIP so future upgrades retain it.
 # Migrate data from an older extracted pilot when available in this copy.
-DATA_DIR=Path.home()/'.ias_pilot'/'local_data'
+DATA_DIR=Path.home()/'.ias_pilot'/'demo_v66_final_recording'
 DATA_DIR.mkdir(parents=True,exist_ok=True)
 STATE_FILE=DATA_DIR/'IAS_local.sqlite3'
 LEGACY_FILE=ROOT/'local_data'/'IAS_local.sqlite3'
-if not STATE_FILE.exists() and LEGACY_FILE.is_file():
-    shutil.copy2(LEGACY_FILE,STATE_FILE)
+# Fresh demo: deliberately never import a database from an older pilot folder.
+# Other IAS installations and their saved data remain untouched.
 store=LocalStore(STATE_FILE)
 DEFAULTS={'persist_analysis':True,'results_by_profile':{},'page':'Dashboard','profile':'Personal','timezone':'America/Chicago','results':None,'upload_df':None,'upload_name':None,'chat':[], 'display_name':'','walkthrough':False,'assistant_actions':[], 'assistant_consent':False,'tour_step':0,'onboarding_mode':None}
 for k,v in DEFAULTS.items():
@@ -1025,7 +1026,13 @@ with st.popover('☁️ Ask IAS',use_container_width=False):
                     st.session_state.pop('agent_pdf',None)
                     st.session_state.pop('agent_report_draft',None)
                     st.session_state['last_agent_workflow']=None
-                    if recognizes_period_comparison(question):
+                    if recognizes_combined_report(question):
+                        reply,actions,audit,draft=run_combined_report(
+                            results,profile,question,st.session_state.upload_name or 'Current analysis',currency_sign)
+                        st.session_state['last_agent_workflow']=audit
+                        if draft is not None:
+                            st.session_state['agent_report_draft']=draft
+                    elif recognizes_period_comparison(question):
                         audit=compare_periods(results,profile,question)
                         reply=format_comparison(audit,currency_sign)
                         actions=[]
@@ -1098,6 +1105,7 @@ with st.popover('☁️ Ask IAS',use_container_width=False):
                     else:
                         st.error('Financial data or report parameters changed. Please request a new report.')
                 if st.session_state.get('agent_pdf'):
+                    st.success('Approved PDF generated. Your report is ready to download below.')
                     st.download_button('Download approved custom PDF',data=st.session_state.agent_pdf,
                         file_name=f'IAS_{profile}_Custom_Review_{draft["scope"].replace(" ","_")}.pdf',mime='application/pdf',
                         key=f'agent_custom_download_{i}',use_container_width=True)
